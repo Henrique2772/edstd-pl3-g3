@@ -24,7 +24,6 @@ Corrijam a vossa linha se estiver incompleta ou errada.
 ```
 modelo/       modelos do grupo (dimensional, híbrido) e diagrama de pipelines; uma subpasta por elemento
 notebooks/    notebooks Bronze, Silver e Gold: uma subpasta por elemento + grupo/ (tabelas de correspondência comuns)
-dashboards/   dashboards HTML gerados a partir da Gold (abrir index.html)
 relatorio/    relatórios e artefactos de qualidade (Word/Excel): uma subpasta por elemento
 ```
 
@@ -101,20 +100,6 @@ limpeza, tipos e filtro 2017-06-01 a 2017-12-31; tabelas Delta `silver.*`) → *
 Ordem de execução: os notebooks Bronze e Silver de cada elemento (a Silver do Henrique precisa antes da `silver.feriados_eua` do Diogo) e, no fim, `notebooks/grupo/silver_mapas_grupo.ipynb`,
 que lê as Silver de todos e cria `silver.mapa_categorias` (categorias de cada fonte → área e categoria comuns) e
 `silver.paises` (nomes de países de cada fonte → nome do World Data e código ISO).
-
-Gold (tabelas Delta `gold.*` em `hdfs://hdfs-nn:9000/warehouse/gold.db/`), depois da Silver toda:
-1. `notebooks/grupo/gold_dimensoes.ipynb`: as 7 dimensões conformes (`dim_calendario`, `dim_ipca_mensal`,
-   `dim_categoria_produto`, `dim_localizacao`, `dim_produto`, `dim_vendedor`, `dim_perfil_encomenda`), cada uma com o registo `-1`;
-2. as tabelas de factos de cada elemento, por qualquer ordem: `gabriel/3.gold_superstore`, `diogo/4.gold_dataco`,
-   `enzo/3.gold_olist_inmet` (itens + meteorologia), `bruno/4.gold_marketing`, `quevin/3.gold_precos`,
-   `henrique/5.gold_avaliacoes`. Cada notebook verifica que nenhuma chave fica a NULL e mostra a % de linhas no `-1`;
-3. `notebooks/grupo/dashboards.ipynb`: gera os dashboards (uma página por elemento + `index.html`) a partir só das tabelas Gold.
-
-## Dashboards
-
-Estão em `dashboards/`: abram `dashboards/index.html` no browser (não precisa de servidor nem de Spark; o `plotly.min.js`
-tem de ficar na mesma pasta). Cada página tem os KPIs com o target e um gráfico interativo por questão analítica.
-Para atualizar, corram `notebooks/grupo/dashboards.ipynb` e copiem `work/grupo/dashboards/` para esta pasta.
 
 Os ficheiros de dados ficam em `work/data/<nome>/` no Jupyter (o Bruno usa `work/` diretamente) e não vão para o GitHub.
 
